@@ -4,8 +4,20 @@
   "slots": 4,
   "peak_equity": 1000.0,
   "halted": false,
-  "last_hour_t": 1795993200000,
-  "last_daily_t": 1795910400000,
-  "orders": [],
+  "last_hour_t": 1795996800000,
+  "last_daily_t": 1795996800000,
+  "orders": [
+    {
+      "coin": "LIT",
+      "side": "SHORT",
+      "limit": 2.9414840582977217,
+      "stop": 3.74132464127494,
+      "stop_pct": 27.191736114323774,
+      "notional": 36.77587910516793,
+      "signal_t": 1795910400000,
+      "valid_from": 1795996800000,
+      "expire_t": 1796083200000
+    }
+  ],
   "positions": {}
 }
