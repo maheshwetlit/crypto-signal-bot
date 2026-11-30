@@ -4,10 +4,11 @@
   "slots": 4,
   "peak_equity": 1000.0,
   "halted": false,
-  "last_hour_t": 1796061600000,
+  "last_hour_t": 1796065200000,
   "last_daily_t": 1795996800000,
-  "orders": [
-    {
+  "orders": [],
+  "positions": {
+    "LIT": {
       "coin": "LIT",
       "side": "SHORT",
       "limit": 2.9414840582977217,
@@ -16,8 +17,10 @@
       "notional": 36.77587910516793,
       "signal_t": 1795910400000,
       "valid_from": 1795996800000,
-      "expire_t": 1796083200000
+      "expire_t": 1796083200000,
+      "entry": 2.9414840582977217,
+      "fill_t": 1796061600000,
+      "id": "20261130-18-LIT-S"
     }
-  ],
-  "positions": {}
+  }
 }

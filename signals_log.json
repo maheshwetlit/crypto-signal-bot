@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "20261130-18-LIT-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-11-30T18:00:00+00:00",
+    "pair": "LIT/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 2.9414840582977217,
+    "sl": 3.74132464127494,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 36.78,
+    "risk_pct": 27.19,
+    "capital": 36.78,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
+  }
+]
