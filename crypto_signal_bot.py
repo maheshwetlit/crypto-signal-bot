@@ -76,6 +76,17 @@ def fmt(p):
     return f"{p:.6g}"
 
 
+def tp_rule(side, level):
+    if level is None:
+        return "daily close beyond the 5-day extreme (checked after each 00:00 UTC close)"
+    return (f"daily close above <code>{fmt(level)}</code>" if side == "LONG"
+            else f"daily close below <code>{fmt(level)}</code>") + " (updated daily)"
+
+
+def time_exit_iso(fill_t):
+    return iso((fill_t // DAY_MS) * DAY_MS + (D.TIME_STOP_DAYS + 1) * DAY_MS)[:16].replace("T", " ") + " UTC"
+
+
 def new_state():
     t = now_ms()
     return {"strategy": S.VERSION, "equity_cash": D.START_EQUITY, "slots": D.SLOTS_START,
@@ -95,10 +106,18 @@ def open_position(st, log, o, fill, t):
                 "notional": round(o["notional"], 2), "risk_pct": round(o["stop_pct"], 2),
                 "capital": round(o["notional"], 2), "status": "OPEN", "result": None,
                 "exit_price": None, "pnl_usd": None, "closed_at": None, "exit_time": None})
-    tg(f"⚡ <b>{o['side']} filled</b> <code>{o['coin']}</code> (paper)\n"
-       f"Entry: <code>{fmt(fill)}</code> · Size: ${o['notional']:,.0f}\n"
-       f"Stop: <code>{fmt(o['stop'])}</code> (−{o['stop_pct']:.1f}%, risk ≈ ${o['notional'] * o['stop_pct'] / 100:,.0f})\n"
-       f"Exit on bounce or after {D.TIME_STOP_DAYS} days · Slots {len(st['positions'])}/{st['slots']}")
+    qty = o["notional"] / fill
+    risk = o["notional"] * abs(fill - o["stop"]) / fill
+    stop_dist = (o["stop"] - fill) / fill * 100
+    tg(f"⚡ <b>{o['side']} FILLED</b> (paper · daily dip-in-trend)\n"
+       f"Pair: <code>{o['coin']}</code> perp (Hyperliquid)\n"
+       f"Entry: <code>{fmt(fill)}</code>\n"
+       f"SL: <code>{fmt(o['stop'])}</code> ({stop_dist:+.1f}%)\n"
+       f"TP: {tp_rule(o['side'], o.get('tp_level'))}\n"
+       f"Time exit: {time_exit_iso(t)} if neither SL nor TP hit\n"
+       f"Size: ${o['notional']:,.2f} = {qty:.6g} {o['coin']} · Risk if SL hit: ${risk:,.2f} ({D.RISK_PCT:g}% of account)\n"
+       + (f"Setup: RSI-3 {o['rsi']:.1f} | 20d {o['ret20'] * 100:+.1f}% | {'above' if o['side'] == 'LONG' else 'below'} SMA100 | ATR {o['atr_pct']:.1f}%\n" if 'rsi' in o else "")
+       + f"Slots used: {len(st['positions'])} of {st['slots']}")
 
 
 def close_position(st, log, coin, px, reason, t):
@@ -220,7 +239,21 @@ def daily(st, log, day_t, uni):
             n = S.size_notional(equity, o["stop_pct"], used)
             if n < 10:
                 break
-            o.update({"notional": n, "signal_t": int(r["t"]), "valid_from": day_t, "expire_t": day_t + DAY_MS})
+            f = feats[r["coin"]]
+            last5 = f["close"].tail(D.EXIT_LOOKBACK)
+            o.update({"notional": n, "signal_t": int(r["t"]), "valid_from": day_t, "expire_t": day_t + DAY_MS,
+                      "tp_level": float(last5.max() if o["side"] == "LONG" else last5.min()),
+                      "rsi": float(r["rsi"]), "ret20": float(r["ret20"]), "atr_pct": float(r["atr"] / r["close"] * 100),
+                      "signal_close": float(r["close"])})
+            tg(f"📝 <b>{o['side']} LIMIT ORDER</b> (paper · daily dip-in-trend)\n"
+               f"Pair: <code>{o['coin']}</code> perp (Hyperliquid)\n"
+               f"Limit entry: <code>{fmt(o['limit'])}</code> (last close {fmt(o['signal_close'])})\n"
+               f"SL: <code>{fmt(o['stop'])}</code> ({(o['stop'] - o['limit']) / o['limit'] * 100:+.1f}% from entry)\n"
+               f"TP: {tp_rule(o['side'], o['tp_level'])}\n"
+               f"Time exit: {D.TIME_STOP_DAYS} days after fill\n"
+               f"Size: ${n:,.2f} = {n / o['limit']:.6g} {o['coin']} · Risk if SL hit: ${n * o['stop_pct'] / 100:,.2f}\n"
+               f"Setup: RSI-3 {o['rsi']:.1f} | 20d {o['ret20'] * 100:+.1f}% | {'above' if o['side'] == 'LONG' else 'below'} SMA100 | ATR {o['atr_pct']:.1f}%\n"
+               f"Valid until {iso(day_t + DAY_MS)[:16].replace('T', ' ')} UTC; cancelled if not filled")
             st["orders"].append(o)
             placed.append(o)
             used += n
@@ -232,7 +265,14 @@ def daily(st, log, day_t, uni):
     for coin, p in st["positions"].items():
         m = marks.get(coin) or p["entry"]
         ch = ((m - p["entry"]) / p["entry"] if p["side"] == "LONG" else (p["entry"] - m) / p["entry"]) * 100
-        lines.append(f"• {p['side']} {coin} {ch:+.1f}%")
+        f = feats.get(coin)
+        if f is not None and not f.empty:
+            last5 = f["close"].tail(D.EXIT_LOOKBACK)
+            p["tp_level"] = float(last5.max() if p["side"] == "LONG" else last5.min())
+        days = int((day_t - (p["fill_t"] // DAY_MS) * DAY_MS) // DAY_MS) - 1
+        lines.append(f"• {p['side']} {coin}: {ch:+.1f}% (${p['notional'] * ch / 100:+.2f}) · entry {fmt(p['entry'])} · SL {fmt(p['stop'])}"
+                     f" · TP close {'>' if p['side'] == 'LONG' else '<'} {fmt(p['tp_level']) if p.get('tp_level') else 'n/a'}"
+                     f" · day {max(days, 0)}/{D.TIME_STOP_DAYS}")
     lines.append(f"New limit orders: {len(placed)}" + (" — " + ", ".join(f"{o['side'][0]} {o['coin']} @ {fmt(o['limit'])}" for o in placed) if placed else ""))
     if expired:
         lines.append(f"Expired unfilled: {', '.join(o['coin'] for o in expired)}")
