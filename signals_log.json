@@ -64,5 +64,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261201-18-ZEC-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-01T18:00:00+00:00",
+    "pair": "ZEC/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 870.695901373112,
+    "sl": 1126.2549151042315,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 34.1,
+    "risk_pct": 29.35,
+    "capital": 34.1,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
