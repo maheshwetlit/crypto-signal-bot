@@ -229,7 +229,7 @@ def curve_stats(cv):
             "return_pct": round(float((e.iloc[-1] / e.iloc[0] - 1) * 100), 1),
             "cagr_pct": round(float(((e.iloc[-1] / e.iloc[0]) ** (1 / yrs) - 1) * 100), 1),
             "max_drawdown_pct": round(float((e / e.cummax() - 1).min() * 100), 1),
-            "avg_open_positions": round(float(cv["open"].mean()), 2)}
+            "avg_open_positions": round(float(cv["open"].mean()), 2) if "open" in cv else None}
 
 
 def md(rows, cols):
@@ -295,9 +295,51 @@ def research(data, cutoff_ms, out_dir):
     print("\n".join(rep))
 
 
+def majors_report(data, cutoff_ms, out_dir):
+    import majors as MJ
+    first = min(int(data[c]["t"].min()) for c in MJ.COINS if c in data) + 120 * DAY_MS
+    end = max(int(data[c]["t"].max()) for c in MJ.COINS if c in data) + DAY_MS
+    fmt = lambda ms: pd.to_datetime(ms, unit="ms", utc=True).strftime("%Y-%m-%d")
+    rep = [f"# Majors module (BTC/ETH/SOL/BNB daily trend-following) — {pd.Timestamp.utcnow():%Y-%m-%d %H:%M} UTC\n",
+           "Rules fixed 2026-12-03 before testing (see majors.py). Separate $1,000 sleeve, 1% risk per trade.\n",
+           "POST window is untouched for this module. Pass = POST profit factor >= 1.3, net > 0, beats 95% of "
+           "random-timing runs (win rate is NOT a criterion: trend-following usually wins 35-45%).\n"]
+    rows, verdict = [], False
+    for name, lo, hi in (("DEV", first, cutoff_ms), ("POST (untouched for this module)", cutoff_ms, end)):
+        tr, cv, _ = MJ.run(data, start_ms=lo, end_ms=hi)
+        cv = cv[cv.t >= lo]
+        if len(tr):
+            tr = tr.assign(exit_t=tr.exit_t)
+        st = trade_stats(tr.assign(r=tr["r"]) if len(tr) else tr)
+        cs = curve_stats(cv)
+        base = MJ.random_baseline(data, tr, lo, hi) if len(tr) else []
+        b95 = float(np.percentile(base, 95)) if base else None
+        beats = bool(len(tr) and b95 is not None and st["avg_trade_pct"] > b95)
+        btc = data["BTC"]; bw = btc[(btc.t >= lo) & (btc.t < hi)]
+        rows.append({"window": f"{name} {fmt(lo)}→{fmt(hi - DAY_MS)}", **st, "return_pct": cs.get("return_pct"),
+                     "max_dd_pct": cs.get("max_drawdown_pct"),
+                     "random_avg_trade_pct": round(float(np.mean(base)), 3) if base else None,
+                     "random_95th_pct": round(b95, 3) if b95 is not None else None, "beats_random": beats,
+                     "btc_change_pct": round((bw.close.iloc[-1] / bw.close.iloc[0] - 1) * 100, 1) if len(bw) else None})
+        if name.startswith("POST"):
+            verdict = bool(len(tr) and (st["profit_factor"] or 0) >= 1.3 and st["net_usd"] > 0 and beats)
+            post_tr = tr
+    cols = ["window", "trades", "win_rate", "avg_trade_pct", "avg_R", "profit_factor", "net_usd", "months_profitable_pct",
+            "return_pct", "max_dd_pct", "random_avg_trade_pct", "random_95th_pct", "beats_random", "btc_change_pct", "avg_days_held"]
+    rep.append(md(rows, cols))
+    if len(post_tr):
+        rep.append("\n## POST trades\n" + md([{"coin": r.coin, "side": r.side, "entry_day": fmt(r.fill_t), "exit_day": fmt(r.exit_t),
+                                               "days": r.days, "net_pct": round(r.net_pct, 2), "R": round(r.r, 2)}
+                                              for r in post_tr.itertuples()], ["coin", "side", "entry_day", "exit_day", "days", "net_pct", "R"]))
+    rep.append("\n## Verdict\n" + ("**PASS**\n" if verdict else "**FAIL**\n"))
+    open(os.path.join(out_dir, "report.md"), "w").write("\n".join(rep))
+    json.dump({"verdict": "PASS" if verdict else "FAIL", "windows": rows}, open(os.path.join(out_dir, "summary.json"), "w"), indent=2, default=str)
+    print("\n".join(rep))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["dev", "final", "research"], required=True)
+    ap.add_argument("--phase", choices=["dev", "final", "research", "majors"], required=True)
     ap.add_argument("--cutoff", default="2025-07-01")
     a = ap.parse_args()
     cutoff_ms = int(pd.Timestamp(a.cutoff, tz="UTC").timestamp() * 1000)
@@ -308,6 +350,9 @@ def main():
     data = load_all()
     if a.phase == "research":
         research(data, cutoff_ms, out_dir)
+        return
+    if a.phase == "majors":
+        majors_report(data, cutoff_ms, out_dir)
         return
     panel, days = build_panel(data, cutoff_ms if a.phase == "dev" else None)
     trades, cv = run_portfolio(days)
