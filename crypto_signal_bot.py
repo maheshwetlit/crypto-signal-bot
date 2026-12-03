@@ -20,6 +20,7 @@ from datetime import datetime, timezone
 import requests
 
 import hl_data as H
+import majors_live as MJL
 import strategy_daily as S
 from strategy_daily import D
 
@@ -304,7 +305,15 @@ def process_close_requests(st, log):
         req = load(fp, {})
         coin = str(req.get("coin", "")).strip()
         who = req.get("source", "tracker")
-        if coin in st["positions"]:
+        strat = req.get("strategy")
+        majors_open = coin in st.get("majors", {}).get("positions", {})
+        if majors_open and (strat == MJL.VERSION or coin not in st["positions"]):
+            px = marks.get(coin)
+            if not px:
+                print(f"[close] no price for {coin}, retry next run")
+                continue
+            MJL.close(st, log, coin, float(px), now_ms(), tg)
+        elif coin in st["positions"]:
             px = marks.get(coin)
             if not px:
                 print(f"[close] no price for {coin}, retry next run")
@@ -325,6 +334,7 @@ def main():
         tg(f"🤖 <b>Hermes {S.VERSION} started</b> (paper only, Hyperliquid data)\n"
            f"Start balance ${D.START_EQUITY:,.0f} · {D.SLOTS_START} slots · {D.RISK_PCT}% risk per trade\n"
            f"Daily summary after each 00:00 UTC close; alerts on fills and exits.")
+    st["slots"] = min(max(st.get("slots", D.SLOTS_START), D.SLOTS_MIN), D.SLOTS_MAX)  # apply slot-rule changes
     log = load(LOG_FILE, [])
     t = now_ms()
     hour_end = (t // HOUR_MS) * HOUR_MS
@@ -332,9 +342,16 @@ def main():
     try:
         if hour_end > st["last_hour_t"]:
             hourly(st, log, hour_end)
+        if hour_end > MJL.state(st, t)["last_hour_t"]:
+            MJL.hourly(st, log, hour_end, tg)
         process_close_requests(st, log)
+        uni = None
         if day_t > st["last_daily_t"]:
-            daily(st, log, day_t, H.universe())
+            uni = H.universe()
+            daily(st, log, day_t, uni)
+        if day_t > MJL.state(st, t)["last_daily_t"]:
+            uni = uni if uni is not None else H.universe()
+            MJL.daily(st, log, day_t, dict(zip(uni["coin"], uni["mark"])), tg)
     except Exception:
         traceback.print_exc()
         tg("⚠️ Hermes v12 run error — check the Actions log")

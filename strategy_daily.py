@@ -52,9 +52,9 @@ class D:
     RISK_PCT = 1.0
     MAX_LEVERAGE = 3.0
     MAX_POS_NOTIONAL_X = 1.0   # one position <= 1x equity
-    SLOTS_START = 4
-    SLOTS_MIN = 3
-    SLOTS_MAX = 6
+    SLOTS_START = 8            # user decision 2026-12-03: fixed 8 (tested best; was 4, range 3-6)
+    SLOTS_MIN = 8
+    SLOTS_MAX = 8
 
     MAKER_FEE_PCT = 0.015      # Hyperliquid base tier
     TAKER_FEE_PCT = 0.045
