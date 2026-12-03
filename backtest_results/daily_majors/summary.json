@@ -1,0 +1,41 @@
+{
+  "verdict": "PASS",
+  "windows": [
+    {
+      "window": "DEV 2023-05-01\u21922025-06-30",
+      "trades": 102,
+      "win_rate": 30.4,
+      "avg_trade_pct": 1.603,
+      "avg_R": 0.283,
+      "profit_factor": 1.31,
+      "net_usd": 221.4,
+      "months_profitable_pct": 26.9,
+      "months": 26,
+      "avg_days_held": 20.2,
+      "return_pct": 22.1,
+      "max_dd_pct": -23.8,
+      "random_avg_trade_pct": 0.279,
+      "random_95th_pct": 4.697,
+      "beats_random": false,
+      "btc_change_pct": 281.9
+    },
+    {
+      "window": "POST (untouched for this module) 2025-07-01\u21922026-12-02",
+      "trades": 46,
+      "win_rate": 54.3,
+      "avg_trade_pct": 3.629,
+      "avg_R": 0.533,
+      "profit_factor": 2.15,
+      "net_usd": 254.9,
+      "months_profitable_pct": 57.1,
+      "months": 14,
+      "avg_days_held": 28.5,
+      "return_pct": 40.2,
+      "max_dd_pct": -10.9,
+      "random_avg_trade_pct": -0.608,
+      "random_95th_pct": 2.079,
+      "beats_random": true,
+      "btc_change_pct": -44.2
+    }
+  ]
+}
