@@ -45,6 +45,7 @@ jobs:
             # Rebase-pull first so concurrent runs can't clobber each other's signals
             git pull --rebase --autostash origin main || true
             git add signals_log.json bot_state.json
+            git add -A close_requests 2>/dev/null || true
             git diff --cached --quiet || git commit -m "Update signals_log.json [skip ci]"
             # Retry push up to 3x; if it fails (concurrent write), the next run picks up the slack
             for i in 1 2 3; do

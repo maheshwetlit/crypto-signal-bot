@@ -27,6 +27,7 @@ DAY_MS, HOUR_MS = S.DAY_MS, H.HOUR_MS
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG_FILE = os.path.join(HERE, "signals_log.json")
 STATE_FILE = os.path.join(HERE, "bot_state.json")
+REQ_DIR = os.path.join(HERE, "close_requests")   # manual close requests from the web tracker
 TG_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.getenv("TELEGRAM_CHAT_ID", "") or "5515185305"  # same fallback chat as v10
 SCAN_TOP_BY_24H_VOLUME = 60     # pre-filter before ranking by 30-day volume
@@ -282,6 +283,41 @@ def daily(st, log, day_t, uni):
     st["last_daily_t"] = day_t
 
 
+def process_close_requests(st, log):
+    """Manual closes requested from the tracker: one JSON file per request in close_requests/.
+    Closes the paper position at the current mark (taker fee + slippage), or cancels a pending order.
+    Exit reason MANUAL keeps these separate from the strategy's own exits."""
+    if not os.path.isdir(REQ_DIR):
+        return
+    files = sorted(f for f in os.listdir(REQ_DIR) if f.endswith(".json"))
+    if not files:
+        return
+    marks = {}
+    try:
+        u = H.universe()
+        marks = dict(zip(u["coin"], u["mark"]))
+    except Exception as e:
+        print(f"[close] universe unavailable, retry next run: {e}")
+        return
+    for fn in files:
+        fp = os.path.join(REQ_DIR, fn)
+        req = load(fp, {})
+        coin = str(req.get("coin", "")).strip()
+        who = req.get("source", "tracker")
+        if coin in st["positions"]:
+            px = marks.get(coin)
+            if not px:
+                print(f"[close] no price for {coin}, retry next run")
+                continue
+            close_position(st, log, coin, float(px), "MANUAL", now_ms())
+        elif any(o["coin"] == coin for o in st["orders"]):
+            st["orders"] = [o for o in st["orders"] if o["coin"] != coin]
+            tg(f"🗑️ <b>Order cancelled</b> <code>{coin}</code> (paper, manual from {who})")
+        else:
+            tg(f"ℹ️ Close request for <code>{coin or '?'}</code> ignored: no open trade or order (from {who})")
+        os.remove(fp)
+
+
 def main():
     st = load(STATE_FILE, {})
     if st.get("strategy") != S.VERSION:
@@ -296,6 +332,7 @@ def main():
     try:
         if hour_end > st["last_hour_t"]:
             hourly(st, log, hour_end)
+        process_close_requests(st, log)
         if day_t > st["last_daily_t"]:
             daily(st, log, day_t, H.universe())
     except Exception:
