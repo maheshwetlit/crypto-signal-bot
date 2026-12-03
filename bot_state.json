@@ -1,7 +1,7 @@
 {
   "strategy": "v12-daily-dip",
   "equity_cash": 1000.0,
-  "slots": 4,
+  "slots": 8,
   "peak_equity": 1011.6912389836792,
   "halted": false,
   "last_hour_t": 1796310000000,
@@ -80,5 +80,12 @@
       "fill_t": 1796148000000,
       "id": "20261201-18-ZEC-S"
     }
+  },
+  "majors": {
+    "strategy": "majors-trend",
+    "positions": {},
+    "realized": 0.0,
+    "last_hour_t": 1796310000000,
+    "last_daily_t": 1796256000000
   }
 }
