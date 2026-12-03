@@ -58,11 +58,15 @@ def load_all(start="2023-01-01"):
 
 def build_panel(data, cutoff_ms=None):
     frames = []
+    regime = None
+    if D.BTC_FILTER_SMA and "BTC" in data:
+        b = data["BTC"] if cutoff_ms is None else data["BTC"][data["BTC"]["t"] < cutoff_ms]
+        regime = S.btc_regime(b.reset_index(drop=True))
     for coin, df in data.items():
         d = df if cutoff_ms is None else df[df["t"] < cutoff_ms]
         if len(d) < 30:
             continue
-        f = S.features(d.reset_index(drop=True))
+        f = S.apply_btc_filter(S.features(d.reset_index(drop=True)), regime)
         f["coin"] = coin
         frames.append(f)
     panel = pd.concat(frames, ignore_index=True)
@@ -123,6 +127,7 @@ def run_portfolio(days):
                                          else (pos["entry"] - c) / pos["entry"])
             if not pos["queued"]:
                 pos["queued"] = S.exit_signal(pos, row, k - pos["fill_k"])
+            S.maybe_breakeven(pos, c)
         equity = eq_cash + unreal
         curve.append((t, equity, eq_cash, len(positions), slots))
         # 5) new signals -> limit orders for tomorrow
@@ -137,6 +142,11 @@ def run_portfolio(days):
             o = S.make_order(coin, "LONG" if row["long_setup"] else "SHORT", row)
             if o is None:
                 continue
+            if D.MAX_SAME_SIDE is not None:
+                same = sum(1 for p in positions.values() if p["side"] == o["side"]) + \
+                       sum(1 for x in orders if x["side"] == o["side"])
+                if same >= D.MAX_SAME_SIDE:
+                    continue
             n = S.size_notional(equity, o["stop_pct"], used)
             if n < 10:
                 break
@@ -244,9 +254,50 @@ def override(**kw):
 TCOLS = ["trades", "win_rate", "avg_trade_pct", "avg_R", "profit_factor", "net_usd", "months_profitable_pct", "avg_days_held"]
 
 
+RESEARCH_GRID = [
+    ("v12 as deployed", {}),
+    ("BTC filter SMA50", {"BTC_FILTER_SMA": 50}),
+    ("BTC filter SMA100", {"BTC_FILTER_SMA": 100}),
+    ("max 3 same direction", {"MAX_SAME_SIDE": 3}),
+    ("breakeven at +1R", {"BE_AT_R": 1.0}),
+    ("breakeven at +0.5R", {"BE_AT_R": 0.5}),
+    ("slots 6 (max 8)", {"SLOTS_START": 6, "SLOTS_MIN": 4, "SLOTS_MAX": 8}),
+    ("slots fixed 8", {"SLOTS_START": 8, "SLOTS_MIN": 8, "SLOTS_MAX": 8}),
+    ("BTC SMA50 + slots 6 (max 8)", {"BTC_FILTER_SMA": 50, "SLOTS_START": 6, "SLOTS_MIN": 4, "SLOTS_MAX": 8}),
+    ("BTC SMA50 + max 3 same dir", {"BTC_FILTER_SMA": 50, "MAX_SAME_SIDE": 3}),
+]
+
+
+def research(data, cutoff_ms, out_dir):
+    """Rule variants: DEV window (clean) and post-cutoff window (already seen once -> not proof)."""
+    rows = []
+    for name, kw in RESEARCH_GRID:
+        with override(**kw):
+            _, d_dev = build_panel(data, cutoff_ms)
+            t_dev, c_dev = run_portfolio(d_dev)
+            _, d_all = build_panel(data, None)
+            t_all, c_all = run_portfolio(d_all)
+        post = t_all[t_all.fill_t >= cutoff_ms] if len(t_all) else t_all
+        cpost = c_all[c_all.t >= cutoff_ms]
+        for win, t, c in (("DEV 2023–Jun 2025", t_dev, c_dev), ("POST Jul 2025– (seen)", post, cpost)):
+            cs = curve_stats(c)
+            rows.append({"variant": name, "window": win, **trade_stats(t),
+                         "return_pct": cs.get("return_pct"), "max_dd_pct": cs.get("max_drawdown_pct"),
+                         "avg_open": cs.get("avg_open_positions")})
+    cols = ["variant", "window", "trades", "win_rate", "avg_R", "profit_factor", "net_usd",
+            "months_profitable_pct", "return_pct", "max_dd_pct", "avg_open"]
+    rep = [f"# Rule variants — research ({pd.Timestamp.utcnow():%Y-%m-%d %H:%M} UTC)\n",
+           "DEV = clean development window. POST = the holdout already used once on 2026-11-24, so it is "
+           "**not independent proof**; a change counts only if it helps in BOTH windows and then in forward paper trading.\n",
+           md(rows, cols)]
+    open(os.path.join(out_dir, "report.md"), "w").write("\n".join(rep))
+    json.dump(rows, open(os.path.join(out_dir, "summary.json"), "w"), indent=2, default=str)
+    print("\n".join(rep))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["dev", "final"], required=True)
+    ap.add_argument("--phase", choices=["dev", "final", "research"], required=True)
     ap.add_argument("--cutoff", default="2025-07-01")
     a = ap.parse_args()
     cutoff_ms = int(pd.Timestamp(a.cutoff, tz="UTC").timestamp() * 1000)
@@ -255,6 +306,9 @@ def main():
     fmt = lambda ms: pd.to_datetime(ms, unit="ms", utc=True).strftime("%Y-%m-%d")
 
     data = load_all()
+    if a.phase == "research":
+        research(data, cutoff_ms, out_dir)
+        return
     panel, days = build_panel(data, cutoff_ms if a.phase == "dev" else None)
     trades, cv = run_portfolio(days)
     first, last = min(days), max(days)

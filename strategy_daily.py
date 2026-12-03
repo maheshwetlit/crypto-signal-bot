@@ -44,6 +44,10 @@ class D:
     EXIT_LOOKBACK = 5
     TIME_STOP_DAYS = 10
     ALLOW_SHORTS = True
+    # Optional rules under test (off = v12 as deployed)
+    BTC_FILTER_SMA = None      # e.g. 50: longs only if BTC close > SMA, shorts only if below
+    MAX_SAME_SIDE = None       # e.g. 3: cap on open positions in one direction
+    BE_AT_R = None             # e.g. 1.0: move stop to entry once a daily close is +1R in profit
 
     RISK_PCT = 1.0
     MAX_LEVERAGE = 3.0
@@ -92,6 +96,36 @@ def features(df):
     f["long_setup"] &= ok & f["sma"].notna()
     f["short_setup"] &= ok & f["sma"].notna()
     return f
+
+
+def btc_regime(btc_daily):
+    """DataFrame t, btc_up, btc_down from BTC daily candles (uses day-t close only)."""
+    b = btc_daily[["t", "close"]].copy()
+    sma = b["close"].rolling(D.BTC_FILTER_SMA or 50).mean()
+    b["btc_up"] = b["close"] > sma
+    b["btc_down"] = b["close"] < sma
+    return b[["t", "btc_up", "btc_down"]]
+
+
+def apply_btc_filter(f, regime):
+    """Restrict setups to BTC's direction (no-op unless BTC_FILTER_SMA is set)."""
+    if not D.BTC_FILTER_SMA or regime is None:
+        return f
+    g = f.merge(regime, on="t", how="left")
+    g["long_setup"] &= g["btc_up"].fillna(False).astype(bool)
+    g["short_setup"] &= g["btc_down"].fillna(False).astype(bool)
+    return g.drop(columns=["btc_up", "btc_down"])
+
+
+def maybe_breakeven(pos, close):
+    """Move stop to entry once the daily close is BE_AT_R x initial risk in profit."""
+    if not D.BE_AT_R or pos.get("be_done"):
+        return
+    risk = pos["entry"] * pos["stop_pct"] / 100
+    gain = (close - pos["entry"]) if pos["side"] == "LONG" else (pos["entry"] - close)
+    if gain >= D.BE_AT_R * risk:
+        pos["stop"] = pos["entry"]
+        pos["be_done"] = True
 
 
 def rank_universe(day_rows):
