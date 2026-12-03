@@ -2,10 +2,10 @@
   "strategy": "v12-daily-dip",
   "equity_cash": 1000.0,
   "slots": 4,
-  "peak_equity": 1003.3122402804742,
+  "peak_equity": 1011.6912389836792,
   "halted": false,
-  "last_hour_t": 1796252400000,
-  "last_daily_t": 1796169600000,
+  "last_hour_t": 1796256000000,
+  "last_daily_t": 1796256000000,
   "orders": [],
   "positions": {
     "LIT": {
