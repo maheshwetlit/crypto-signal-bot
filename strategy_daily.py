@@ -48,6 +48,8 @@ class D:
     BTC_FILTER_SMA = None      # e.g. 50: longs only if BTC close > SMA, shorts only if below
     MAX_SAME_SIDE = None       # e.g. 3: cap on open positions in one direction
     BE_AT_R = None             # e.g. 1.0: move stop to entry once a daily close is +1R in profit
+    TP_PCT = None              # e.g. 10: take profit with a limit order at +10% (from the day after the fill)
+    TRAIL_ATR = None           # e.g. 2.0: after each close, trail the stop this many ATR behind the close
 
     RISK_PCT = 1.0
     MAX_LEVERAGE = 3.0
@@ -126,6 +128,27 @@ def maybe_breakeven(pos, close):
     if gain >= D.BE_AT_R * risk:
         pos["stop"] = pos["entry"]
         pos["be_done"] = True
+
+
+def tp_hit(pos, bar):
+    """Fixed take-profit (limit). Returns fill price or None. Checked AFTER the stop (stop wins ties)."""
+    if not D.TP_PCT:
+        return None
+    if pos["side"] == "LONG":
+        tp = pos["entry"] * (1 + D.TP_PCT / 100)
+        return max(bar["open"], tp) if bar["high"] >= tp else None
+    tp = pos["entry"] * (1 - D.TP_PCT / 100)
+    return min(bar["open"], tp) if bar["low"] <= tp else None
+
+
+def maybe_trail(pos, row):
+    if not D.TRAIL_ATR:
+        return
+    a, c = float(row["atr"]), float(row["close"])
+    if pos["side"] == "LONG":
+        pos["stop"] = max(pos["stop"], c - D.TRAIL_ATR * a)
+    else:
+        pos["stop"] = min(pos["stop"], c + D.TRAIL_ATR * a)
 
 
 def rank_universe(day_rows):

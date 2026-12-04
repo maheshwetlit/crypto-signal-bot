@@ -103,6 +103,10 @@ def run_portfolio(days):
                 px = S.stop_hit(positions[coin], day.loc[coin])
                 if px is not None:
                     close(coin, px, "STOP", k, t)
+                    continue
+                px = S.tp_hit(positions[coin], day.loc[coin])
+                if px is not None:
+                    close(coin, px, "TP", k, t)
         # 3) yesterday's limit orders
         for o in orders:
             if o["coin"] in positions or o["coin"] not in day.index:
@@ -128,6 +132,7 @@ def run_portfolio(days):
             if not pos["queued"]:
                 pos["queued"] = S.exit_signal(pos, row, k - pos["fill_k"])
             S.maybe_breakeven(pos, c)
+            S.maybe_trail(pos, row)
         equity = eq_cash + unreal
         curve.append((t, equity, eq_cash, len(positions), slots))
         # 5) new signals -> limit orders for tomorrow
@@ -266,6 +271,63 @@ RESEARCH_GRID = [
     ("BTC SMA50 + slots 6 (max 8)", {"BTC_FILTER_SMA": 50, "SLOTS_START": 6, "SLOTS_MIN": 4, "SLOTS_MAX": 8}),
     ("BTC SMA50 + max 3 same dir", {"BTC_FILTER_SMA": 50, "MAX_SAME_SIDE": 3}),
 ]
+PROFIT_GRID = [
+    ("v12 now (8 slots, bounce exit)", {}),
+    ("+ take profit 5%", {"TP_PCT": 5}),
+    ("+ take profit 10%", {"TP_PCT": 10}),
+    ("+ take profit 15%", {"TP_PCT": 15}),
+    ("+ trailing stop 2 ATR", {"TRAIL_ATR": 2.0}),
+    ("+ trailing stop 3 ATR", {"TRAIL_ATR": 3.0}),
+    ("+ TP 10% + trail 2 ATR", {"TP_PCT": 10, "TRAIL_ATR": 2.0}),
+]
+MAJORS_GRID = [
+    ("majors now (trail 3 ATR, no TP)", {}),
+    ("+ take profit 10%, re-enter", {"TP_PCT": 10}),
+    ("+ take profit 20%, re-enter", {"TP_PCT": 20}),
+    ("+ take profit 30%, re-enter", {"TP_PCT": 30}),
+    ("trail 2 ATR", {"TRAIL_ATR": 2.0}),
+    ("trail 4 ATR", {"TRAIL_ATR": 4.0}),
+]
+
+
+def profit_research(data, cutoff_ms, out_dir):
+    """Profit-booking variants for v12 and majors, both windows (both already seen -> forward paper decides)."""
+    import majors as MJ
+    cols = ["variant", "window", "trades", "win_rate", "avg_trade_pct", "profit_factor", "net_usd",
+            "months_profitable_pct", "return_pct", "max_dd_pct"]
+    rows = []
+    for name, kw in PROFIT_GRID:
+        with override(**kw):
+            _, d_dev = build_panel(data, cutoff_ms); t_dev, c_dev = run_portfolio(d_dev)
+            _, d_all = build_panel(data, None); t_all, c_all = run_portfolio(d_all)
+        post = t_all[t_all.fill_t >= cutoff_ms] if len(t_all) else t_all
+        for win, t, c in (("DEV", t_dev, c_dev), ("POST", post, c_all[c_all.t >= cutoff_ms])):
+            cs = curve_stats(c)
+            rows.append({"variant": name, "window": win, **trade_stats(t), "return_pct": cs.get("return_pct"),
+                         "max_dd_pct": cs.get("max_drawdown_pct")})
+    mrows = []
+    first = min(int(data[c]["t"].min()) for c in MJ.COINS if c in data) + 120 * DAY_MS
+    end = max(int(data[c]["t"].max()) for c in MJ.COINS if c in data) + DAY_MS
+    for name, kw in MAJORS_GRID:
+        old = {k: getattr(MJ.M, k) for k in kw}
+        for k, v in kw.items():
+            setattr(MJ.M, k, v)
+        try:
+            for win, lo, hi in (("DEV", first, cutoff_ms), ("POST", cutoff_ms, end)):
+                t, c, _ = MJ.run(data, start_ms=lo, end_ms=hi)
+                cs = curve_stats(c[c.t >= lo])
+                mrows.append({"variant": name, "window": win, **trade_stats(t), "return_pct": cs.get("return_pct"),
+                              "max_dd_pct": cs.get("max_drawdown_pct")})
+        finally:
+            for k, v in old.items():
+                setattr(MJ.M, k, v)
+    rep = [f"# Profit-booking variants ({pd.Timestamp.utcnow():%Y-%m-%d %H:%M} UTC)\n",
+           "Both windows were already used, so this is a comparison, not proof. A change should help in BOTH windows.\n",
+           "## v12 daily dip-in-trend (8 slots)\n" + md(rows, cols),
+           "\n## Majors module (BTC/ETH/SOL/BNB)\n" + md(mrows, cols)]
+    open(os.path.join(out_dir, "report.md"), "w").write("\n".join(rep))
+    json.dump({"v12": rows, "majors": mrows}, open(os.path.join(out_dir, "summary.json"), "w"), indent=2, default=str)
+    print("\n".join(rep))
 
 
 def research(data, cutoff_ms, out_dir):
@@ -339,7 +401,7 @@ def majors_report(data, cutoff_ms, out_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["dev", "final", "research", "majors"], required=True)
+    ap.add_argument("--phase", choices=["dev", "final", "research", "majors", "profit"], required=True)
     ap.add_argument("--cutoff", default="2025-07-01")
     a = ap.parse_args()
     cutoff_ms = int(pd.Timestamp(a.cutoff, tz="UTC").timestamp() * 1000)
@@ -350,6 +412,9 @@ def main():
     data = load_all()
     if a.phase == "research":
         research(data, cutoff_ms, out_dir)
+        return
+    if a.phase == "profit":
+        profit_research(data, cutoff_ms, out_dir)
         return
     if a.phase == "majors":
         majors_report(data, cutoff_ms, out_dir)

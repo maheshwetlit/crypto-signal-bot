@@ -32,6 +32,7 @@ class M:
     SLIPPAGE_PCT = 0.05
     FUNDING_PCT_PER_DAY = 0.03
     START_EQUITY = 1000.0
+    TP_PCT = None           # research option: take profit at +X% (limit), stop wins ties; re-entry on the next signal
 
 
 def features(df):
@@ -87,10 +88,19 @@ def run(data, start_ms=None, end_ms=None, forced_entries=None):
                 continue
             p, b = pos[c], feats[c].iloc[idx[c][t]]
             hit = (b["low"] <= p["stop"]) if p["side"] == "LONG" else (b["high"] >= p["stop"])
-            if hit:
-                px = min(b["open"], p["stop"]) if p["side"] == "LONG" else max(b["open"], p["stop"])
-                if t == p["fill_t"]:
-                    px = p["stop"]
+            tp_px = None
+            if not hit and M.TP_PCT and t != p["fill_t"]:
+                if p["side"] == "LONG" and b["high"] >= p["entry"] * (1 + M.TP_PCT / 100):
+                    tp_px = max(float(b["open"]), p["entry"] * (1 + M.TP_PCT / 100))
+                elif p["side"] == "SHORT" and b["low"] <= p["entry"] * (1 - M.TP_PCT / 100):
+                    tp_px = min(float(b["open"]), p["entry"] * (1 - M.TP_PCT / 100))
+            if hit or tp_px is not None:
+                if hit:
+                    px = min(b["open"], p["stop"]) if p["side"] == "LONG" else max(b["open"], p["stop"])
+                    if t == p["fill_t"]:
+                        px = p["stop"]
+                else:
+                    px = tp_px
                 days = int((t - p["fill_t"]) // S.DAY_MS)
                 net, pct, r = _pnl(p, float(px), days)
                 eq += net
