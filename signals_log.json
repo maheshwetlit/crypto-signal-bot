@@ -180,5 +180,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261204-01-ARB-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-04T01:00:00+00:00",
+    "pair": "ARB/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 0.1221540238416907,
+    "sl": 0.14759426225859779,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 48.47,
+    "risk_pct": 20.83,
+    "capital": 48.47,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
