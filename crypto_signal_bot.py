@@ -307,18 +307,24 @@ def process_close_requests(st, log):
         who = req.get("source", "tracker")
         strat = req.get("strategy")
         majors_open = coin in st.get("majors", {}).get("positions", {})
+        # the paper exit is locked at the price/time of the click (if recent); otherwise the current mark
+        click_px, click_t = req.get("price"), req.get("requested_ms")
+        fresh = bool(click_px) and isinstance(click_t, (int, float)) and 0 <= now_ms() - click_t <= 3 * 3_600_000
+        if fresh:
+            marks = {**marks, coin: float(click_px)}
+        when = int(click_t) if fresh else now_ms()
         if majors_open and (strat == MJL.VERSION or coin not in st["positions"]):
             px = marks.get(coin)
             if not px:
                 print(f"[close] no price for {coin}, retry next run")
                 continue
-            MJL.close(st, log, coin, float(px), now_ms(), tg)
+            MJL.close(st, log, coin, float(px), when, tg)
         elif coin in st["positions"]:
             px = marks.get(coin)
             if not px:
                 print(f"[close] no price for {coin}, retry next run")
                 continue
-            close_position(st, log, coin, float(px), "MANUAL", now_ms())
+            close_position(st, log, coin, float(px), "MANUAL", when)
         elif any(o["coin"] == coin for o in st["orders"]):
             st["orders"] = [o for o in st["orders"] if o["coin"] != coin]
             tg(f"🗑️ <b>Order cancelled</b> <code>{coin}</code> (paper, manual from {who})")
@@ -340,11 +346,11 @@ def main():
     hour_end = (t // HOUR_MS) * HOUR_MS
     day_t = (t // DAY_MS) * DAY_MS
     try:
+        process_close_requests(st, log)          # first: a click is honoured at its own price
         if hour_end > st["last_hour_t"]:
             hourly(st, log, hour_end)
         if hour_end > MJL.state(st, t)["last_hour_t"]:
             MJL.hourly(st, log, hour_end, tg)
-        process_close_requests(st, log)
         uni = None
         if day_t > st["last_daily_t"]:
             uni = H.universe()
