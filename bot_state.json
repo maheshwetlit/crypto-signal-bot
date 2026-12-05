@@ -34,5 +34,15 @@
     "realized": 202.1602792870644,
     "last_hour_t": 1796475600000,
     "last_daily_t": 1796428800000
+  },
+  "heads_up": {
+    "slot": 124755,
+    "day": 20792,
+    "sent": [
+      "M:BNB:SHORT",
+      "M:BTC:SHORT",
+      "M:ETH:SHORT",
+      "M:SOL:SHORT"
+    ]
   }
 }
