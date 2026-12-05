@@ -290,6 +290,25 @@ MAJORS_GRID = [
 ]
 
 
+LOCK_MAJORS = [("majors now (trail 3 ATR)", {})] + [
+    (f"lock at +{x:g} ATR -> trail {y:g} ATR", {"LOCK_AT_ATR": x, "LOCK_TRAIL_ATR": y})
+    for x in (2.0, 3.0, 4.0) for y in (1.0, 1.5)]
+LOCK_V12 = [("v12 now (bounce exit)", {})] + [
+    (f"lock at +{x:g} ATR -> trail {y:g} ATR", {"LOCK_AT_ATR": x, "LOCK_TRAIL_ATR": y})
+    for x in (1.0, 2.0) for y in (1.0, 1.5)]
+
+
+def lock_research(data, cutoff_ms, out_dir):
+    """Profit-lock variants. Pre-registered: adopt only if better in BOTH windows and neighbours agree."""
+    global PROFIT_GRID, MAJORS_GRID
+    saved = (PROFIT_GRID, MAJORS_GRID)
+    PROFIT_GRID, MAJORS_GRID = LOCK_V12, LOCK_MAJORS
+    try:
+        profit_research(data, cutoff_ms, out_dir)
+    finally:
+        PROFIT_GRID, MAJORS_GRID = saved
+
+
 def profit_research(data, cutoff_ms, out_dir):
     """Profit-booking variants for v12 and majors, both windows (both already seen -> forward paper decides)."""
     import majors as MJ
@@ -401,7 +420,7 @@ def majors_report(data, cutoff_ms, out_dir):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--phase", choices=["dev", "final", "research", "majors", "profit"], required=True)
+    ap.add_argument("--phase", choices=["dev", "final", "research", "majors", "profit", "lock"], required=True)
     ap.add_argument("--cutoff", default="2025-07-01")
     a = ap.parse_args()
     cutoff_ms = int(pd.Timestamp(a.cutoff, tz="UTC").timestamp() * 1000)
@@ -412,6 +431,9 @@ def main():
     data = load_all()
     if a.phase == "research":
         research(data, cutoff_ms, out_dir)
+        return
+    if a.phase == "lock":
+        lock_research(data, cutoff_ms, out_dir)
         return
     if a.phase == "profit":
         profit_research(data, cutoff_ms, out_dir)

@@ -50,6 +50,8 @@ class D:
     BE_AT_R = None             # e.g. 1.0: move stop to entry once a daily close is +1R in profit
     TP_PCT = None              # e.g. 10: take profit with a limit order at +10% (from the day after the fill)
     TRAIL_ATR = None           # e.g. 2.0: after each close, trail the stop this many ATR behind the close
+    LOCK_AT_ATR = None         # profit lock: once a close is this many ATR in profit, trail LOCK_TRAIL_ATR behind it
+    LOCK_TRAIL_ATR = 1.5
 
     RISK_PCT = 1.0
     MAX_LEVERAGE = 3.0
@@ -142,9 +144,17 @@ def tp_hit(pos, bar):
 
 
 def maybe_trail(pos, row):
+    a, c = float(row["atr"]), float(row["close"])
+    if D.LOCK_AT_ATR and a > 0:
+        gain = (c - pos["entry"]) if pos["side"] == "LONG" else (pos["entry"] - c)
+        if gain >= D.LOCK_AT_ATR * a or pos.get("locked"):
+            pos["locked"] = True
+            if pos["side"] == "LONG":
+                pos["stop"] = max(pos["stop"], c - D.LOCK_TRAIL_ATR * a)
+            else:
+                pos["stop"] = min(pos["stop"], c + D.LOCK_TRAIL_ATR * a)
     if not D.TRAIL_ATR:
         return
-    a, c = float(row["atr"]), float(row["close"])
     if pos["side"] == "LONG":
         pos["stop"] = max(pos["stop"], c - D.TRAIL_ATR * a)
     else:

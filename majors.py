@@ -32,6 +32,8 @@ class M:
     SLIPPAGE_PCT = 0.05
     FUNDING_PCT_PER_DAY = 0.03
     START_EQUITY = 1000.0
+    LOCK_AT_ATR = None      # research option: once the best close is this many ATR in profit...
+    LOCK_TRAIL_ATR = 1.5    # ...trail this many ATR behind the best close instead of TRAIL_ATR
     TP_PCT = None           # research option: take profit at +X% (limit), stop wins ties; re-entry on the next signal
 
 
@@ -45,6 +47,15 @@ def features(df):
     f["long_sig"] = ok & (f["close"] > f["sma"]) & (f["close"] > f["hi"])
     f["short_sig"] = ok & (f["close"] < f["sma"]) & (f["close"] < f["lo"])
     return f
+
+
+def trail_dist(p, close, atr):
+    """Trailing distance in ATR: normal 3 ATR; tighter once the trade is LOCK_AT_ATR in profit (profit lock)."""
+    if not M.LOCK_AT_ATR or atr <= 0:
+        return M.TRAIL_ATR
+    best = max(p["best"], close) if p["side"] == "LONG" else min(p["best"], close)
+    gain = (best - p["entry"]) if p["side"] == "LONG" else (p["entry"] - best)
+    return M.LOCK_TRAIL_ATR if gain >= M.LOCK_AT_ATR * atr else M.TRAIL_ATR
 
 
 def _pnl(pos, px, days):
@@ -110,13 +121,14 @@ def run(data, start_ms=None, end_ms=None, forced_entries=None):
                 continue
             # close: trail the stop (only tightens)
             cl, a = float(b["close"]), float(b["atr"])
+            dist = trail_dist(p, cl, a)
             if p["side"] == "LONG":
                 p["best"] = max(p["best"], cl)
-                p["stop"] = max(p["stop"], p["best"] - M.TRAIL_ATR * a)
+                p["stop"] = max(p["stop"], p["best"] - dist * a)
                 unreal += p["notional"] * (cl - p["entry"]) / p["entry"]
             else:
                 p["best"] = min(p["best"], cl)
-                p["stop"] = min(p["stop"], p["best"] + M.TRAIL_ATR * a)
+                p["stop"] = min(p["stop"], p["best"] + dist * a)
                 unreal += p["notional"] * (p["entry"] - cl) / p["entry"]
         curve.append((t, eq + unreal))
         if start_ms is not None and t < start_ms:
