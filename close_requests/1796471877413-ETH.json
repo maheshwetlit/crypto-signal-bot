@@ -1,0 +1,7 @@
+{
+  "coin": "ETH",
+  "kind": "position",
+  "source": "tracker",
+  "strategy": "majors-trend",
+  "requested_at": "2026-12-05T11:57:57+00:00"
+}
