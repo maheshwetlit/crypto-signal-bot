@@ -21,6 +21,7 @@ import requests
 
 import hl_data as H
 import majors_live as MJL
+import heads_up as HU
 import strategy_daily as S
 from strategy_daily import D
 
@@ -345,13 +346,13 @@ def main():
     t = now_ms()
     hour_end = (t // HOUR_MS) * HOUR_MS
     day_t = (t // DAY_MS) * DAY_MS
+    uni = None
     try:
         process_close_requests(st, log)          # first: a click is honoured at its own price
         if hour_end > st["last_hour_t"]:
             hourly(st, log, hour_end)
         if hour_end > MJL.state(st, t)["last_hour_t"]:
             MJL.hourly(st, log, hour_end, tg)
-        uni = None
         if day_t > st["last_daily_t"]:
             uni = H.universe()
             daily(st, log, day_t, uni)
@@ -361,6 +362,12 @@ def main():
     except Exception:
         traceback.print_exc()
         tg("⚠️ Hermes v12 run error — check the Actions log")
+    # information-only alerts; isolated so a failure here can never affect trading
+    try:
+        if HU.due(st, t):
+            HU.run(st, t, uni if uni is not None else H.universe(), tg)
+    except Exception:
+        traceback.print_exc()
     save(LOG_FILE, log)
     save(STATE_FILE, st)
     print(f"[RUN] equity_cash={st['equity_cash']:.2f} positions={len(st['positions'])} orders={len(st['orders'])} slots={st['slots']}")
