@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1025.4483037085774,
   "halted": false,
-  "last_hour_t": 1796468400000,
+  "last_hour_t": 1796472000000,
   "last_daily_t": 1796428800000,
   "orders": [],
   "positions": {
@@ -30,50 +30,9 @@
   },
   "majors": {
     "strategy": "majors-trend",
-    "positions": {
-      "BTC": {
-        "side": "SHORT",
-        "entry": 52968.0,
-        "stop": 56996.487106609886,
-        "notional": 300.0,
-        "risk_usd": 36.36936655297035,
-        "best": 45499.0,
-        "fill_t": 1796342400000,
-        "id": "20261204-BTC-MS"
-      },
-      "ETH": {
-        "side": "SHORT",
-        "entry": 1616.1,
-        "stop": 1761.63563520613,
-        "notional": 300.0,
-        "risk_usd": 37.67187762454465,
-        "best": 1413.7,
-        "fill_t": 1796342400000,
-        "id": "20261204-ETH-MS"
-      },
-      "SOL": {
-        "side": "SHORT",
-        "entry": 68.907,
-        "stop": 73.83956322019304,
-        "notional": 300.0,
-        "risk_usd": 38.83313966824336,
-        "best": 57.581,
-        "fill_t": 1796342400000,
-        "id": "20261204-SOL-MS"
-      },
-      "BNB": {
-        "side": "SHORT",
-        "entry": 519.31,
-        "stop": 533.0736830395456,
-        "notional": 300.0,
-        "risk_usd": 31.313194062356484,
-        "best": 430.35,
-        "fill_t": 1796342400000,
-        "id": "20261204-BNB-MS"
-      }
-    },
-    "realized": 0.0,
-    "last_hour_t": 1796468400000,
+    "positions": {},
+    "realized": 202.1602792870644,
+    "last_hour_t": 1796472000000,
     "last_daily_t": 1796428800000
   }
 }

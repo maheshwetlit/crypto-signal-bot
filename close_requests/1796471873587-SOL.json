@@ -1,7 +1,0 @@
-{
-  "coin": "SOL",
-  "kind": "position",
-  "source": "tracker",
-  "strategy": "majors-trend",
-  "requested_at": "2026-12-05T11:57:53+00:00"
-}
