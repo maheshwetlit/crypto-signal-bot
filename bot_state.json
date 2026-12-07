@@ -2,10 +2,10 @@
   "strategy": "v12-daily-dip",
   "equity_cash": 1027.3284927896882,
   "slots": 8,
-  "peak_equity": 1028.9898530734224,
+  "peak_equity": 1029.4527136825827,
   "halted": false,
-  "last_hour_t": 1796598000000,
-  "last_daily_t": 1796515200000,
+  "last_hour_t": 1796601600000,
+  "last_daily_t": 1796601600000,
   "orders": [],
   "positions": {
     "ZEC": {
@@ -73,8 +73,8 @@
       }
     },
     "realized": 202.1602792870644,
-    "last_hour_t": 1796598000000,
-    "last_daily_t": 1796515200000
+    "last_hour_t": 1796601600000,
+    "last_daily_t": 1796601600000
   },
   "heads_up": {
     "slot": 124763,
