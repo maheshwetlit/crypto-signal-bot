@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1796713200000,
+  "last_hour_t": 1796716800000,
   "last_daily_t": 1796688000000,
   "orders": [],
   "positions": {},
@@ -53,11 +53,11 @@
       }
     },
     "realized": 202.1602792870644,
-    "last_hour_t": 1796713200000,
+    "last_hour_t": 1796716800000,
     "last_daily_t": 1796688000000
   },
   "heads_up": {
-    "slot": 124771,
+    "slot": 124772,
     "day": 20795,
     "sent": [
       "V:AZTEC:SHORT"
