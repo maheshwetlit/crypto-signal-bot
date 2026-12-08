@@ -1,33 +1,13 @@
 {
   "strategy": "v12-daily-dip",
-  "equity_cash": 1027.3284927896882,
+  "equity_cash": 1032.362565150649,
   "slots": 8,
-  "peak_equity": 1029.4527136825827,
+  "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1796684400000,
-  "last_daily_t": 1796601600000,
+  "last_hour_t": 1796688000000,
+  "last_daily_t": 1796688000000,
   "orders": [],
-  "positions": {
-    "ZEC": {
-      "coin": "ZEC",
-      "side": "SHORT",
-      "limit": 870.695901373112,
-      "stop": 1126.2549151042315,
-      "stop_pct": 29.351121709439056,
-      "notional": 34.095671345432905,
-      "signal_t": 1795996800000,
-      "valid_from": 1796083200000,
-      "expire_t": 1796169600000,
-      "tp_level": 770.28,
-      "rsi": 80.70044673027756,
-      "ret20": -0.19102134584091135,
-      "atr_pct": 12.095464123393503,
-      "signal_close": 845.14,
-      "entry": 870.695901373112,
-      "fill_t": 1796148000000,
-      "id": "20261201-18-ZEC-S"
-    }
-  },
+  "positions": {},
   "majors": {
     "strategy": "majors-trend",
     "positions": {
@@ -73,8 +53,8 @@
       }
     },
     "realized": 202.1602792870644,
-    "last_hour_t": 1796684400000,
-    "last_daily_t": 1796601600000
+    "last_hour_t": 1796688000000,
+    "last_daily_t": 1796688000000
   },
   "heads_up": {
     "slot": 124769,
