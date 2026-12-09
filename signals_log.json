@@ -262,12 +262,17 @@
     "notional": 300.0,
     "risk_pct": 18.2,
     "capital": 300.0,
-    "status": "OPEN",
-    "result": null,
-    "exit_price": null,
-    "pnl_usd": null,
-    "closed_at": null,
-    "exit_time": null
+    "status": "LOSS",
+    "result": "LOSS",
+    "exit_price": 50985.63487551996,
+    "pnl_usd": -55.5,
+    "closed_at": "2026-12-09T18:00:00+00:00",
+    "exit_time": "2026-12-09T18:00:00+00:00",
+    "exit_reason": "STOP",
+    "days_held": 3,
+    "pnl_pct": -18.5,
+    "cost_usd": 0.89,
+    "r_multiple": -1.02
   },
   {
     "id": "20261206-ETH-MS",
