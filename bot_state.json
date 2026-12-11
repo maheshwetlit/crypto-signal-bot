@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1796986800000,
+  "last_hour_t": 1796990400000,
   "last_daily_t": 1796947200000,
   "orders": [],
   "positions": {},
@@ -43,12 +43,14 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1796986800000,
+    "last_hour_t": 1796990400000,
     "last_daily_t": 1796947200000
   },
   "heads_up": {
-    "slot": 124790,
+    "slot": 124791,
     "day": 20798,
-    "sent": []
+    "sent": [
+      "V:GRASS:SHORT"
+    ]
   }
 }
