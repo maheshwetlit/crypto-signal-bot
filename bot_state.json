@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1797260400000,
+  "last_hour_t": 1797264000000,
   "last_daily_t": 1797206400000,
   "orders": [],
   "positions": {},
@@ -43,14 +43,15 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797260400000,
+    "last_hour_t": 1797264000000,
     "last_daily_t": 1797206400000
   },
   "heads_up": {
-    "slot": 124809,
+    "slot": 124810,
     "day": 20801,
     "sent": [
       "V:LTC:SHORT",
+      "V:TAO:SHORT",
       "V:TRUMP:SHORT",
       "V:TRX:SHORT"
     ]
