@@ -4,8 +4,8 @@
   "slots": 8,
   "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1797289200000,
-  "last_daily_t": 1797206400000,
+  "last_hour_t": 1797292800000,
+  "last_daily_t": 1797292800000,
   "orders": [],
   "positions": {},
   "majors": {
@@ -27,7 +27,7 @@
         "stop": 67.42111056488068,
         "notional": 300.0,
         "risk_usd": 57.16009198962059,
-        "best": 56.631,
+        "best": 55.856,
         "fill_t": 1796515200000,
         "id": "20261206-SOL-MS"
       },
@@ -43,8 +43,8 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797289200000,
-    "last_daily_t": 1797206400000
+    "last_hour_t": 1797292800000,
+    "last_daily_t": 1797292800000
   },
   "heads_up": {
     "slot": 124811,
