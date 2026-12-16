@@ -4,9 +4,26 @@
   "slots": 8,
   "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1797375600000,
-  "last_daily_t": 1797292800000,
-  "orders": [],
+  "last_hour_t": 1797379200000,
+  "last_daily_t": 1797379200000,
+  "orders": [
+    {
+      "coin": "LTC",
+      "side": "SHORT",
+      "limit": 41.2818137482914,
+      "stop": 47.79995123120532,
+      "stop_pct": 15.78936798333794,
+      "notional": 65.38340016142959,
+      "signal_t": 1797292800000,
+      "valid_from": 1797379200000,
+      "expire_t": 1797465600000,
+      "tp_level": 38.634,
+      "rsi": 84.37520455133296,
+      "ret20": -0.04992400327370505,
+      "atr_pct": 6.417068651650429,
+      "signal_close": 40.63
+    }
+  ],
   "positions": {},
   "majors": {
     "strategy": "majors-trend",
@@ -27,7 +44,7 @@
         "stop": 67.42111056488068,
         "notional": 300.0,
         "risk_usd": 57.16009198962059,
-        "best": 55.856,
+        "best": 54.875,
         "fill_t": 1796515200000,
         "id": "20261206-SOL-MS"
       },
@@ -43,8 +60,8 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797375600000,
-    "last_daily_t": 1797292800000
+    "last_hour_t": 1797379200000,
+    "last_daily_t": 1797379200000
   },
   "heads_up": {
     "slot": 124817,
