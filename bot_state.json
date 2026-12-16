@@ -4,10 +4,11 @@
   "slots": 8,
   "peak_equity": 1032.362565150649,
   "halted": false,
-  "last_hour_t": 1797382800000,
+  "last_hour_t": 1797386400000,
   "last_daily_t": 1797379200000,
-  "orders": [
-    {
+  "orders": [],
+  "positions": {
+    "LTC": {
       "coin": "LTC",
       "side": "SHORT",
       "limit": 41.2818137482914,
@@ -21,10 +22,12 @@
       "rsi": 84.37520455133296,
       "ret20": -0.04992400327370505,
       "atr_pct": 6.417068651650429,
-      "signal_close": 40.63
+      "signal_close": 40.63,
+      "entry": 41.2818137482914,
+      "fill_t": 1797382800000,
+      "id": "20261216-01-LTC-S"
     }
-  ],
-  "positions": {},
+  },
   "majors": {
     "strategy": "majors-trend",
     "positions": {
@@ -60,7 +63,7 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797382800000,
+    "last_hour_t": 1797386400000,
     "last_daily_t": 1797379200000
   },
   "heads_up": {
