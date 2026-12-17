@@ -383,5 +383,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261217-04-TRUMP-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-17T04:00:00+00:00",
+    "pair": "TRUMP/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 0.8099913895597316,
+    "sl": 1.0324052851570484,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 37.65,
+    "risk_pct": 27.46,
+    "capital": 37.65,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
