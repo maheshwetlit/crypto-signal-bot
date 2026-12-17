@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1033.8558224226792,
   "halted": false,
-  "last_hour_t": 1797476400000,
+  "last_hour_t": 1797480000000,
   "last_daily_t": 1797465600000,
   "orders": [
     {
@@ -99,17 +99,17 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797476400000,
+    "last_hour_t": 1797480000000,
     "last_daily_t": 1797465600000
   },
   "heads_up": {
-    "slot": 124823,
-    "day": 20803,
+    "slot": 124825,
+    "day": 20804,
     "sent": [
-      "M:BTC:SHORT",
       "V:CFX:SHORT",
-      "V:LIT:SHORT",
-      "V:TRUMP:SHORT",
+      "V:FARTCOIN:SHORT",
+      "V:PUMP:SHORT",
+      "V:TAO:SHORT",
       "V:TRX:SHORT"
     ]
   }
