@@ -361,5 +361,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261217-01-LIT-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-17T01:00:00+00:00",
+    "pair": "LIT/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 2.381246807578803,
+    "sl": 3.0587148833668354,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 36.34,
+    "risk_pct": 28.45,
+    "capital": 36.34,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
