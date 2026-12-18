@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1034.54691401268,
   "halted": false,
-  "last_hour_t": 1797598800000,
+  "last_hour_t": 1797602400000,
   "last_daily_t": 1797552000000,
   "orders": [
     {
@@ -191,7 +191,7 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797598800000,
+    "last_hour_t": 1797602400000,
     "last_daily_t": 1797552000000
   },
   "heads_up": {
