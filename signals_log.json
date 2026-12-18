@@ -449,5 +449,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261218-05-MON-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-18T05:00:00+00:00",
+    "pair": "MON/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 0.008266634835599605,
+    "sl": 0.01115298319159565,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 29.63,
+    "risk_pct": 34.92,
+    "capital": 29.63,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
