@@ -1,0 +1,26 @@
+{
+  "15m": {
+    "best_exit": "S_TP1",
+    "trades": 670,
+    "win_rate": 43.0,
+    "avg_R": -0.207,
+    "total_R": -138.5,
+    "PF": 0.64,
+    "random_mean": -0.357,
+    "random_95": -0.302,
+    "beats_random": true,
+    "PASS": false
+  },
+  "1h": {
+    "best_exit": "S_TREND",
+    "trades": 145,
+    "win_rate": 29.0,
+    "avg_R": -0.033,
+    "total_R": -4.8,
+    "PF": 0.95,
+    "random_mean": 0.004,
+    "random_95": 0.419,
+    "beats_random": false,
+    "PASS": false
+  }
+}
