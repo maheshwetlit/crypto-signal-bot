@@ -209,3 +209,4 @@ backtest_cache/
 backtest_results/trades.csv
 backtest_results/**/trades.csv
 backtest_cache_daily/
+srrt_cache/
