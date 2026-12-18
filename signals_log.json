@@ -405,5 +405,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261218-00-WLD-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-18T00:00:00+00:00",
+    "pair": "WLD/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 0.2264414500508833,
+    "sl": 0.2776559505597162,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 45.74,
+    "risk_pct": 22.62,
+    "capital": 45.74,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
