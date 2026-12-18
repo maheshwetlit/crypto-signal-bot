@@ -427,5 +427,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261218-04-PUMP-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-18T04:00:00+00:00",
+    "pair": "PUMP/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 0.002589984483003771,
+    "sl": 0.0031898293130414816,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 44.67,
+    "risk_pct": 23.16,
+    "capital": 44.67,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
