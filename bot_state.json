@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1034.54691401268,
   "halted": false,
-  "last_hour_t": 1797620400000,
+  "last_hour_t": 1797624000000,
   "last_daily_t": 1797552000000,
   "orders": [],
   "positions": {
@@ -196,11 +196,11 @@
       }
     },
     "realized": 146.65972894173333,
-    "last_hour_t": 1797620400000,
+    "last_hour_t": 1797624000000,
     "last_daily_t": 1797552000000
   },
   "heads_up": {
-    "slot": 124834,
+    "slot": 124835,
     "day": 20805,
     "sent": [
       "V:ADA:SHORT",
