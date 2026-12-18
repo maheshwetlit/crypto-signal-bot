@@ -471,5 +471,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261218-16-TAO-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-18T16:00:00+00:00",
+    "pair": "TAO/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 162.47439605749116,
+    "sl": 193.81835663240287,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 53.63,
+    "risk_pct": 19.29,
+    "capital": 53.63,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
