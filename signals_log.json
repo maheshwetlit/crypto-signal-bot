@@ -493,5 +493,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261218-17-FARTCOIN-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-18T17:00:00+00:00",
+    "pair": "FARTCOIN/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 0.06988783889017133,
+    "sl": 0.08816622779188468,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 39.56,
+    "risk_pct": 26.15,
+    "capital": 39.56,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
