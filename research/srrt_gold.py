@@ -178,7 +178,7 @@ def main():
                           ("no filters (every Renko flip)", {"use_chop": False, "use_adx": False})):
             S = signals(df, **kw)
             t = simulate(S)
-            t["ts"] = df.ts.iloc[t["i"]].values if len(t) else []
+            t["ts"] = df.ts.iloc[t["i"]].reset_index(drop=True) if len(t) else []
             rows = []
             for per, sub in (("DEV", t[t.ts < CUT]), ("JUDGED", t[t.ts >= CUT])):
                 for cost in COSTS:
