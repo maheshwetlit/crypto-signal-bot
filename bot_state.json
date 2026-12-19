@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1034.54691401268,
   "halted": false,
-  "last_hour_t": 1797649200000,
+  "last_hour_t": 1797652800000,
   "last_daily_t": 1797638400000,
   "orders": [],
   "positions": {
@@ -186,21 +186,20 @@
       }
     },
     "realized": 90.19008121981571,
-    "last_hour_t": 1797649200000,
+    "last_hour_t": 1797652800000,
     "last_daily_t": 1797638400000
   },
   "heads_up": {
-    "slot": 124835,
-    "day": 20805,
+    "slot": 124837,
+    "day": 20806,
     "sent": [
-      "V:ADA:SHORT",
-      "V:ARB:SHORT",
-      "V:AVAX:SHORT",
-      "V:DOT:SHORT",
-      "V:EIGEN:SHORT",
-      "V:FET:SHORT",
+      "V:DOGE:SHORT",
+      "V:ETH:SHORT",
       "V:LINK:SHORT",
+      "V:SOL:SHORT",
       "V:UNI:SHORT",
+      "V:XMR:SHORT",
+      "V:XRP:SHORT",
       "V:kFLOKI:SHORT"
     ]
   }
