@@ -4,7 +4,7 @@
   "slots": 8,
   "peak_equity": 1034.54691401268,
   "halted": false,
-  "last_hour_t": 1797642000000,
+  "last_hour_t": 1797645600000,
   "last_daily_t": 1797638400000,
   "orders": [],
   "positions": {
@@ -164,16 +164,6 @@
   "majors": {
     "strategy": "majors-trend",
     "positions": {
-      "ETH": {
-        "side": "SHORT",
-        "entry": 1329.6,
-        "stop": 1571.9315836990247,
-        "notional": 300.0,
-        "risk_usd": 54.677703903209576,
-        "best": 1329.6,
-        "fill_t": 1796515200000,
-        "id": "20261206-ETH-MS"
-      },
       "SOL": {
         "side": "SHORT",
         "entry": 56.631,
@@ -195,8 +185,8 @@
         "id": "20261206-BNB-MS"
       }
     },
-    "realized": 146.65972894173333,
-    "last_hour_t": 1797642000000,
+    "realized": 90.19008121981571,
+    "last_hour_t": 1797645600000,
     "last_daily_t": 1797638400000
   },
   "heads_up": {

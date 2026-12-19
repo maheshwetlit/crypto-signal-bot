@@ -289,12 +289,17 @@
     "notional": 300.0,
     "risk_pct": 18.23,
     "capital": 300.0,
-    "status": "OPEN",
-    "result": null,
-    "exit_price": null,
-    "pnl_usd": null,
-    "closed_at": null,
-    "exit_time": null
+    "status": "LOSS",
+    "result": "LOSS",
+    "exit_price": 1571.9315836990247,
+    "pnl_usd": -56.47,
+    "closed_at": "2026-12-19T02:00:00+00:00",
+    "exit_time": "2026-12-19T02:00:00+00:00",
+    "exit_reason": "STOP",
+    "days_held": 13,
+    "pnl_pct": -18.823,
+    "cost_usd": 1.79,
+    "r_multiple": -1.03
   },
   {
     "id": "20261206-SOL-MS",
