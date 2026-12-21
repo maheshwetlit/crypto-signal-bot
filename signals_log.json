@@ -526,5 +526,27 @@
     "pnl_usd": null,
     "closed_at": null,
     "exit_time": null
+  },
+  {
+    "id": "20261221-02-HYPE-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-21T02:00:00+00:00",
+    "pair": "HYPE/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 68.33118386954413,
+    "sl": 79.59302256498547,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 62.13,
+    "risk_pct": 16.48,
+    "capital": 62.13,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
