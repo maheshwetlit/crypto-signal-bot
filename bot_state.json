@@ -4,8 +4,8 @@
   "slots": 8,
   "peak_equity": 1039.7744243303487,
   "halted": false,
-  "last_hour_t": 1798239600000,
-  "last_daily_t": 1798156800000,
+  "last_hour_t": 1798243200000,
+  "last_daily_t": 1798243200000,
   "orders": [],
   "positions": {
     "LTC": {
@@ -129,7 +129,7 @@
       "SOL": {
         "side": "SHORT",
         "entry": 56.631,
-        "stop": 66.0087037425741,
+        "stop": 65.61510728841297,
         "notional": 300.0,
         "risk_usd": 57.16009198962059,
         "best": 54.189,
@@ -139,7 +139,7 @@
       "BNB": {
         "side": "SHORT",
         "entry": 425.01,
-        "stop": 494.73227997685683,
+        "stop": 493.7345352522253,
         "notional": 300.0,
         "risk_usd": 49.21456905262714,
         "best": 425.01,
@@ -148,8 +148,8 @@
       }
     },
     "realized": 90.19008121981571,
-    "last_hour_t": 1798239600000,
-    "last_daily_t": 1798156800000
+    "last_hour_t": 1798243200000,
+    "last_daily_t": 1798243200000
   },
   "heads_up": {
     "slot": 124877,
