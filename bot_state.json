@@ -4,9 +4,26 @@
   "slots": 8,
   "peak_equity": 1039.7744243303487,
   "halted": false,
-  "last_hour_t": 1798671600000,
-  "last_daily_t": 1798588800000,
-  "orders": [],
+  "last_hour_t": 1798675200000,
+  "last_daily_t": 1798675200000,
+  "orders": [
+    {
+      "coin": "NEAR",
+      "side": "SHORT",
+      "limit": 2.6039263728896143,
+      "stop": 3.1221901017857587,
+      "stop_pct": 19.903163710463126,
+      "notional": 50.974073247548226,
+      "signal_t": 1798588800000,
+      "valid_from": 1798675200000,
+      "expire_t": 1798761600000,
+      "tp_level": 2.1985,
+      "rsi": 92.98223969519535,
+      "ret20": -0.024948422098265532,
+      "atr_pct": 8.122937641881505,
+      "signal_close": 2.5521
+    }
+  ],
   "positions": {},
   "majors": {
     "strategy": "majors-trend",
@@ -14,7 +31,7 @@
       "SOL": {
         "side": "SHORT",
         "entry": 56.631,
-        "stop": 64.23474467056096,
+        "stop": 64.05354862266444,
         "notional": 300.0,
         "risk_usd": 57.16009198962059,
         "best": 54.189,
@@ -24,7 +41,7 @@
       "BNB": {
         "side": "SHORT",
         "entry": 425.01,
-        "stop": 484.8258910698174,
+        "stop": 483.2126131362653,
         "notional": 300.0,
         "risk_usd": 49.21456905262714,
         "best": 425.01,
@@ -33,8 +50,8 @@
       }
     },
     "realized": 90.19008121981571,
-    "last_hour_t": 1798671600000,
-    "last_daily_t": 1798588800000
+    "last_hour_t": 1798675200000,
+    "last_daily_t": 1798675200000
   },
   "heads_up": {
     "slot": 124907,
