@@ -4,10 +4,11 @@
   "slots": 8,
   "peak_equity": 1039.7744243303487,
   "halted": false,
-  "last_hour_t": 1798678800000,
+  "last_hour_t": 1798682400000,
   "last_daily_t": 1798675200000,
-  "orders": [
-    {
+  "orders": [],
+  "positions": {
+    "NEAR": {
       "coin": "NEAR",
       "side": "SHORT",
       "limit": 2.6039263728896143,
@@ -21,10 +22,12 @@
       "rsi": 92.98223969519535,
       "ret20": -0.024948422098265532,
       "atr_pct": 8.122937641881505,
-      "signal_close": 2.5521
+      "signal_close": 2.5521,
+      "entry": 2.6039263728896143,
+      "fill_t": 1798678800000,
+      "id": "20261231-01-NEAR-S"
     }
-  ],
-  "positions": {},
+  },
   "majors": {
     "strategy": "majors-trend",
     "positions": {
@@ -50,7 +53,7 @@
       }
     },
     "realized": 90.19008121981571,
-    "last_hour_t": 1798678800000,
+    "last_hour_t": 1798682400000,
     "last_daily_t": 1798675200000
   },
   "heads_up": {

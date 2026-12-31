@@ -596,5 +596,27 @@
     "cost_usd": 0.23,
     "r_multiple": 0.3,
     "equity_after": 1014.55
+  },
+  {
+    "id": "20261231-01-NEAR-S",
+    "strategy": "v12-daily-dip",
+    "time": "2026-12-31T01:00:00+00:00",
+    "pair": "NEAR/USD",
+    "exchange": "Hyperliquid (paper)",
+    "direction": "SHORT",
+    "style": "DAILY_DIP_IN_TREND",
+    "entry": 2.6039263728896143,
+    "sl": 3.1221901017857587,
+    "tp1": null,
+    "tp_main": null,
+    "notional": 50.97,
+    "risk_pct": 19.9,
+    "capital": 50.97,
+    "status": "OPEN",
+    "result": null,
+    "exit_price": null,
+    "pnl_usd": null,
+    "closed_at": null,
+    "exit_time": null
   }
 ]
