@@ -14,4 +14,4 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install numpy pandas numba requests
-      - run: python research/srrt_v14_btc.py
+      - run: python research/srrt_fix_test.py
