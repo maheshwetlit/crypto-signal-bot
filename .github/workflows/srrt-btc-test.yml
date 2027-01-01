@@ -1,0 +1,17 @@
+name: SRRT v14 BTC one-time test
+on:
+  push:
+    branches: [srrt-btc-test]
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install numpy pandas numba requests
+      - run: python research/srrt_v14_btc.py
